@@ -26,5 +26,11 @@ def scan(path):
 
 
 if __name__ == "__main__":
-    for kind, detail in scan(sys.argv[1]):
+    findings = scan(sys.argv[1])
+    for kind, detail in findings:
         print(f"{kind:15} {detail}")
+    alerts = [f for f in findings if f[0] != "process"]
+    if alerts:
+        print("\nVerdict: SUSPICIOUS")
+        sys.exit(1)
+    print("\nVerdict: CLEAN")
